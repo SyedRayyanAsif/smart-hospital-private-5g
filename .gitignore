@@ -1,0 +1,6 @@
+node_modules/
+*-log.txt
+screen-recording.txt
+*.pdf
+*.mp4
+.DS_Store
