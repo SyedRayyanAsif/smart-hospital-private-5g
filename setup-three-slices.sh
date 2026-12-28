@@ -24,7 +24,7 @@ stop_vm() {
   echo "FAILED: the virtual machine did not stop."; exit 1
 }
 press() { curl -fsS -m 20 -X POST -H 'Content-Type: application/json' -d "{\"on\":$2}" "$URL/api/$1" >/dev/null; }
-for f in install-slices.sh install-charts.sh install-screen.sh run-screen.sh live-screen/server.js live-screen/public/main.js; do
+for f in install-antenna-fix.sh install-slices.sh install-charts.sh install-screen.sh run-screen.sh live-screen/server.js live-screen/public/main.js; do
   [ -f "$HERE/$f" ] || { echo "FAILED: $f is missing from this folder."; exit 1; }
 done
 echo "== Run started $(date) =="
@@ -40,8 +40,8 @@ fi
 
 echo; echo "== PART 2 of 6. Add the hospital staff slice =="
 bash "$HERE/run-screen.sh" start
-COPYFILE_DISABLE=1 tar -C "$HERE" -cf - install-slices.sh install-charts.sh | vm 'tar -xf -'
-vm 'sudo systemctl stop lab-screen 2>/dev/null; sudo bash install-slices.sh' </dev/null
+COPYFILE_DISABLE=1 tar -C "$HERE" -cf - install-antenna-fix.sh install-slices.sh install-charts.sh | vm 'tar -xf -'
+vm 'sudo systemctl stop lab-screen 2>/dev/null; sudo bash install-antenna-fix.sh && sudo bash install-slices.sh' </dev/null
 
 echo; echo "== PART 3 of 6. Update the charts and the live screen =="
 vm 'sudo bash install-charts.sh' </dev/null

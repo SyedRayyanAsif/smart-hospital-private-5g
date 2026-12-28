@@ -365,9 +365,9 @@ run_test() {  # row name, visitors busy (yes or no), staff busy (yes or no)
   for job in $g $s; do
     if ! wait "$job"; then
       echo "FAILED: a download did not run."
-      cat /tmp/lab-guest.json /tmp/lab-staff.json 2>/dev/null || true
-      journalctl -u lab-gnb -u lab-ue1 -u lab-ue2 -u lab-ue3 -u open5gs-amfd -n 40 --no-pager
-      tc -s qdisc show dev lo
+      grep -h '"error"' /tmp/lab-guest.json /tmp/lab-staff.json 2>/dev/null || true
+      journalctl -u lab-gnb -u lab-ue1 -u lab-ue2 -u lab-ue3 --since "-10 min" --no-pager |
+        grep -i "lost\|failure\|discard" | tail -n 8 || true
       exit 1
     fi
   done

@@ -36,6 +36,7 @@ After that:
 ```bash
 bash run-screen.sh   # opens the live screen at http://127.0.0.1:3334
 bash run-demo.sh     # opens the Grafana charts and runs the four tests
+bash measure.sh      # records the live screen and runs the four tests five times
 ```
 
 ## Files
@@ -43,6 +44,7 @@ bash run-demo.sh     # opens the Grafana charts and runs the four tests
 | File | What it does |
 | --- | --- |
 | `install-5g.sh` | Installs Open5GS, MongoDB and UERANSIM, and connects the first device |
+| `install-antenna-fix.sh` | Makes the simulated antenna wait 20 seconds, not 2, before it drops a silent device |
 | `install-slices.sh` | Makes the three slices, the speed limits and the separation between slices |
 | `install-charts.sh` | Radio limit, Prometheus, Grafana, the repair command and the tests |
 | `install-screen.sh` | Installs the live screen as a service |
@@ -50,7 +52,7 @@ bash run-demo.sh     # opens the Grafana charts and runs the four tests
 | `live-screen/src/` | The React page |
 | `live-screen/public/` | The built page |
 
-The `setup-*` and `run-*` files run on the Mac. The `install-*` files run inside the virtual machine.
+The `setup-*`, `run-*` and `measure.sh` files run on the Mac. The `install-*` files run inside the virtual machine.
 
 The SIM keys in `install-5g.sh` are the public test keys that come with UERANSIM. They do not belong to a real SIM card.
 
