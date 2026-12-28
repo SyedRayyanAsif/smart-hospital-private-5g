@@ -39,6 +39,7 @@ if [ "${1:-}" = install ]; then
 fi
 [ "$FRESH" = yes ] && sleep 40   # let the 5G services start after a fresh boot
 vm 'sudo lab-ready' </dev/null
+vm 'sudo systemctl start lab-screen' </dev/null   # a stopped test can leave it off
 
 "$VBOX" controlvm "$VM" natpf1 "charts,tcp,127.0.0.1,3333,,3000" >/dev/null 2>&1 || true
 "$VBOX" controlvm "$VM" natpf1 "screen,tcp,127.0.0.1,3334,,8080" >/dev/null 2>&1 || true

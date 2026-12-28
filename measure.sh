@@ -32,6 +32,7 @@ settle() {
 }
 echo "== Run started $(date) =="
 caffeinate -i -w $$ &
+trap 'vm "sudo systemctl start lab-screen" </dev/null 2>/dev/null || true' EXIT   # also after a failure
 echo; echo "== PART 1 of 3. Make the simulated antenna more patient (up to 10 minutes, once) =="
 NO_OPEN=1 bash "$HERE/run-screen.sh" start
 COPYFILE_DISABLE=1 tar -C "$HERE" -cf - install-antenna-fix.sh install-charts.sh | vm 'tar -xf -'
