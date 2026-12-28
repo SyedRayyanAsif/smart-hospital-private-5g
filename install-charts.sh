@@ -301,7 +301,8 @@ cat > /usr/local/sbin/lab-reset <<'RESET'
 export LC_ALL=C
 for try in 1 2; do
   systemctl stop lab-ue3 lab-ue2 lab-ue1 lab-gnb
-  systemctl restart mongod; sleep 2
+  systemctl restart mongod
+  for i in $(seq 1 45); do (exec 3<>/dev/tcp/127.0.0.1/27017) 2>/dev/null && break; sleep 2; done
   systemctl restart open5gs-nrfd; sleep 2
   systemctl restart open5gs-scpd open5gs-udrd open5gs-udmd open5gs-ausfd open5gs-pcfd open5gs-nssfd open5gs-bsfd
   sleep 2

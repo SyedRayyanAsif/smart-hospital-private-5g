@@ -35,6 +35,14 @@ trap 'echo "FAILED at line $LINENO"' ERR
 [ "$(id -u)" = 0 ] || { echo "Run with sudo."; exit 1; }
 [ -x "$UDIR/build/nr-ue" ] && [ -f "$UDIR/config/lab-ue1.yaml" ] && command -v open5gs-smfd >/dev/null ||
   { echo "FAILED: run setup-core.sh first."; exit 1; }
+# Right after the machine starts, the database needs a while before it answers.
+systemctl start mongod || true
+for i in $(seq 1 90); do
+  (exec 3<>/dev/tcp/127.0.0.1/27017) 2>/dev/null && break
+  [ "$i" = 1 ] && echo "Waiting for the database."
+  [ "$i" = 90 ] && { echo "FAILED: the database does not answer."; journalctl -u mongod -n 20 --no-pager; tail -n 20 /var/log/mongodb/mongod.log 2>/dev/null; exit 1; }
+  sleep 2
+done
 [ "$(mongosh open5gs --quiet --eval "db.subscribers.countDocuments({imsi:'$IMSI1'})")" = 1 ] ||
   { echo "FAILED: the first SIM record is missing. Run setup-core.sh first."; exit 1; }
 
